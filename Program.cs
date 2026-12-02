@@ -1,5 +1,8 @@
 ﻿int width = 20;
 int height = 10;
+bool isAlive = true;
+const int birdPositionX = 5;
+int birdPositionY = 5;
 char[,] grid = new char[height, width];
 for (int r = 0; r < height; r++)
 {
@@ -27,3 +30,23 @@ void PrintScreen()
     }
 }
 PrintScreen();
+
+//This still needs to be tested.
+void MakeBird()
+{
+    while (isAlive)
+    {
+        while (Console.KeyAvailable == true)
+        {
+            if (Console.ReadKey(true).Key == ConsoleKey.Spacebar)
+            {
+                birdPositionY -= 1;
+            }
+            else
+            {
+                birdPositionY += 1;
+            }
+        }
+    }
+}
+// int[,] BirdCoordinates = new int[birdPositionX, birdPositionY];
