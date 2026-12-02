@@ -1,10 +1,9 @@
 ﻿//Creates the size of the grid
 int width = 20;
 int height = 10;
-//Creates the bird's position
-int birdPositionX = 3;
+bool isAlive = true;
+const int birdPositionX = 5;
 int birdPositionY = 5;
-//Creates the grid based on the sizes above
 char[,] grid = new char[height, width];
 
 //Loops through the grid and decides whether a certain point is a wall (#) or empty air (.)
@@ -49,3 +48,23 @@ void PrintScreen()
     }
 }
 PrintScreen();
+
+//This still needs to be tested.
+void MakeBird()
+{
+    while (isAlive)
+    {
+        while (Console.KeyAvailable == true)
+        {
+            if (Console.ReadKey(true).Key == ConsoleKey.Spacebar)
+            {
+                birdPositionY -= 1;
+            }
+            else
+            {
+                birdPositionY += 1;
+            }
+        }
+    }
+}
+// int[,] BirdCoordinates = new int[birdPositionX, birdPositionY];
