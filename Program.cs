@@ -7,6 +7,7 @@ char[,] grid = new char[height, width];
 bool isAlive = true;
 const int birdPositionX = 3;
 int birdPositionY = 5;
+int score = 0;
 
 //Pipes
 int pipe1PositionX = 20;
@@ -70,6 +71,7 @@ void PrintScreen()
             if (birdPositionY < 1 || birdPositionY >= 10)
             {
                 Console.WriteLine("\n\n\nYou Died\n\n\n");
+                Console.WriteLine("Score: " + (score - 1));
                 Environment.Exit(0);
             }
             if (r == birdPositionY && c == birdPositionX)
@@ -77,6 +79,7 @@ void PrintScreen()
                 if (grid[r, c].Equals('#'))
                 {
                     Console.WriteLine("\n\n\nYou Died\n\n\n");
+                    Console.WriteLine("Score: " + (score - 1));
                     Environment.Exit(0);
                 }
                 else
@@ -94,6 +97,7 @@ void PrintScreen()
         }
         Console.WriteLine("");
     }
+    Console.WriteLine(score);
 }
 
 //Runs the game.
@@ -103,6 +107,11 @@ void RunGame()
     int fallTimer = 0;
     while (isAlive)
     {
+        //Add score when the bird passes the pipe!!!
+        if (pipe1PositionX == birdPositionX || pipe2PositionX == birdPositionX || pipe3PositionX == birdPositionX)
+        {
+            score++;
+        }
         //Starts the game
         while (starterTimer > 0)
         {
@@ -150,3 +159,4 @@ void RunGame()
     }
 }
 RunGame();
+
