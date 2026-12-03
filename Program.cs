@@ -23,9 +23,14 @@ void PrintScreen()
                 grid[r, c] = '.';
             }
             //Kills the player if they try to spawn on a #. Otherwise, creates the bird
+            if (birdPositionY < 1 || birdPositionY >= 10)
+            {
+                Console.WriteLine("\n\n\nYou Died\n\n\n");
+                Environment.Exit(0);
+            }
             if (r == birdPositionY && c == birdPositionX)
             {
-                if (grid[r, c].Equals('#') || birdPositionY < 1)
+                if (grid[r, c].Equals('#'))
                 {
                     Console.WriteLine("\n\n\nYou Died\n\n\n");
                     Environment.Exit(0);
@@ -50,21 +55,34 @@ void PrintScreen()
 //Runs the game.
 void RunGame()
 {
+    int starterTimer = 3;
+    int fallTimer = 0;
     while (isAlive)
     {
+        //Starts the game
+        while (starterTimer > 0)
+        {
+            Console.Clear();
+            PrintScreen();
+            Console.WriteLine($"{starterTimer}...");
+            Thread.Sleep(1000);
+            starterTimer--;
+        }
         Console.Clear();
+        fallTimer += 1;
         //Controls the bird
         while (Console.KeyAvailable == true)
         {
-            if (Console.ReadKey(true).Key == ConsoleKey.Spacebar)
+            if (Console.ReadKey(true).Key == ConsoleKey.Spacebar || Console.ReadKey(true).Key == ConsoleKey.UpArrow)
             {
                 birdPositionY -= 2;
+                fallTimer = 0;
             }
         }
         //Forces the bird to always be falling
-        birdPositionY += 1;
+        birdPositionY += 1 + (fallTimer / 3);
         PrintScreen();
-        Thread.Sleep(500);
+        Thread.Sleep(300);
     }
 }
 RunGame();
