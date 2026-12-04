@@ -7,7 +7,7 @@ char[,] grid = new char[height, width];
 bool isAlive = true;
 const int birdPositionX = 3;
 int birdPositionY = 5;
-int score = 0;
+int score = 1;
 
 //Pipes
 int pipe1PositionX = 20;
@@ -97,7 +97,7 @@ void PrintScreen()
         }
         Console.WriteLine("");
     }
-    Console.WriteLine(score);
+    Console.WriteLine(score - 1);
 }
 
 //Runs the game.
